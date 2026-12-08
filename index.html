@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'">
+  <title>Planer</title>
+  <meta name="theme-color" content="#F4F0E6">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="Planer">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="view"></main>
+
+  <div class="bottom">
+    <div class="addbar"><button type="button" id="add" class="btn outline">+ Neue Aufgabe</button></div>
+    <nav aria-label="Ansichten" id="nav">
+      <button type="button" data-view="day">Heute</button>
+      <button type="button" data-view="week">Woche</button>
+      <button type="button" data-view="month">Monat</button>
+      <button type="button" data-view="year">Jahr</button>
+      <button type="button" data-view="todos">Todos</button>
+    </nav>
+  </div>
+
+  <dialog id="taskDialog" aria-labelledby="taskHeading">
+    <form id="taskForm" method="dialog">
+      <h2 id="taskHeading">Neue Aufgabe</h2>
+      <label class="field">Aufgabe
+        <input name="title" type="text" required maxlength="200" autocomplete="off">
+      </label>
+      <label class="field">Datum
+        <input name="date" type="date" required min="1970-01-01" max="2999-12-31">
+      </label>
+      <label class="check"><input name="weekOnly" type="checkbox"> Ohne festen Tag (gilt für die ganze Woche)</label>
+      <label class="field" id="timeField">Uhrzeit (freiwillig)
+        <input name="time" type="time">
+      </label>
+      <label class="check" id="focusField"><input name="focus" type="checkbox"> Als Fokus des Tages</label>
+      <div class="actions">
+        <button type="button" class="btn danger" id="delete">Löschen</button>
+        <span class="spacer"></span>
+        <button type="button" class="btn plain" data-close>Abbrechen</button>
+        <button type="submit" class="btn solid">Speichern</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" aria-labelledby="settingsHeading">
+    <h2 id="settingsHeading">Einstellungen</h2>
+    <label class="field">Darstellung
+      <select id="theme">
+        <option value="auto">Wie das Gerät</option>
+        <option value="light">Hell</option>
+        <option value="dark">Dunkel</option>
+      </select>
+    </label>
+    <h3>Datensicherung</h3>
+    <p>Deine Aufgaben liegen nur in diesem Browser auf diesem Gerät. Speichere ab und zu eine Sicherung. Damit kannst du sie auch auf ein anderes Gerät übertragen.</p>
+    <div class="actions start">
+      <button type="button" class="btn outline" id="export">Sicherung speichern</button>
+      <button type="button" class="btn outline" id="import">Sicherung laden</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <p id="status" role="status"></p>
+    <div class="actions"><span class="spacer"></span><button type="button" class="btn solid" data-close>Fertig</button></div>
+  </dialog>
+
+  <noscript>Bitte aktiviere JavaScript, damit der Planer funktioniert.</noscript>
+  <script src="app.js"></script>
+</body>
+</html>
